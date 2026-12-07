@@ -103,7 +103,7 @@ static K_SEM_DEFINE(data_pingpong_sem, 0, 1);
 static K_SEM_DEFINE(demo_start_sem, 0, 1);
 
 static const uint8_t g_message[] =
-"\r\n\r\n\r\n **** PIC64GX SoC Curiosity Kit AMP RPMsg Remote Zephyr Example ****\r\n\r\n\r\n";
+"\r\n\r\n\r\n **** Microchip SoC OpenAMP Remote Zephyr Example ****\r\n\r\n\r\n";
 
 static const uint8_t g_menu[] =
 "\r\n\
@@ -254,6 +254,9 @@ platform_create_rpmsg_vdev(unsigned int vdev_index,
 	int ret;
 	uintptr_t virt_addr;
 
+	LOG_DBG("dbg platform_create_rpmsg_vdev %d", __LINE__);
+	LOG_INF("platform_create_rpmsg_vdev %d", __LINE__);
+
 	vdev = rproc_virtio_create_vdev(VIRTIO_DEV_DEVICE, VDEV_ID,
 					rsc_table_to_vdev(rsc_table),
 					rsc_io, NULL, mailbox_notify, NULL);
@@ -263,10 +266,17 @@ platform_create_rpmsg_vdev(unsigned int vdev_index,
 		return NULL;
 	}
 
+	LOG_INF("platform_create_rpmsg_vdev %d", __LINE__);
+	// __asm__ volatile ("ebreak\n\t");
+
 	platform_rproc_ready();
+
+	LOG_INF("platform_create_rpmsg_vdev %d", __LINE__);
 
 	/* wait master rpmsg init completion */
 	rproc_virtio_wait_remote_ready(vdev);
+
+	LOG_INF("platform_create_rpmsg_vdev %d", __LINE__);
 
 	vring_rsc = rsc_table_get_vring0(rsc_table);
 	virt_addr = vring_rsc->da;
